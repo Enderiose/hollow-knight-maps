@@ -52,6 +52,16 @@
     </main>
   </div>
 
+  <div id="confirm-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <p id="confirm-text">确定要重置已完成的标记吗？</p>
+      <div class="modal-actions">
+        <button id="confirm-cancel" class="chip-btn">取消</button>
+        <button id="confirm-ok" class="chip-btn primary">确认重置</button>
+      </div>
+    </div>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <script src="./app.js"></script>
 </body>

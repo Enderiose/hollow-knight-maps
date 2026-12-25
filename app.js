@@ -427,11 +427,46 @@
       renderFilters();
       refreshMarkers();
     });
+    // 重置已完成（带确认弹窗）
+    const modal = $('#confirm-modal');
+    const confirmText = $('#confirm-text');
+    const confirmOk = $('#confirm-ok');
+    const confirmCancel = $('#confirm-cancel');
+    let pendingConfirm = null;
+    function openConfirm(text, onOk) {
+      confirmText.textContent = text;
+      confirmOk.textContent = state.lang === 'zh' ? '确认重置' : 'Reset';
+      confirmCancel.textContent = state.lang === 'zh' ? '取消' : 'Cancel';
+      pendingConfirm = onOk;
+      modal.classList.remove('hidden');
+    }
+    function closeConfirm() {
+      modal.classList.add('hidden');
+      pendingConfirm = null;
+    }
+    confirmCancel.addEventListener('click', closeConfirm);
+    confirmOk.addEventListener('click', () => {
+      const fn = pendingConfirm;
+      closeConfirm();
+      if (fn) fn();
+    });
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeConfirm();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeConfirm();
+    });
+
     $('#reset-done').addEventListener('click', () => {
       if (!state.done.size) return;
-      state.done.clear();
-      saveDone();
-      refreshMarkers();
+      const msg = state.lang === 'zh'
+        ? `确定要重置已完成的 ${state.done.size} 个标记吗？所有被隐藏的图标将恢复显示。`
+        : `Reset ${state.done.size} completed markers? All hidden icons will be restored.`;
+      openConfirm(msg, () => {
+        state.done.clear();
+        saveDone();
+        refreshMarkers();
+      });
     });
     $('#toggle-titles').addEventListener('change', (e) => {
       state.titlesLayer = e.target.checked;

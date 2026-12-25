@@ -358,6 +358,48 @@ a:hover { text-decoration: underline; }
   background: rgba(200, 178, 115, 0.12);
 }
 
+/* ---------- confirm modal ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(2px);
+}
+.modal.hidden {
+  display: none;
+}
+.modal-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 20px;
+  width: 340px;
+  max-width: calc(100% - 32px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+.modal-card p {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text);
+}
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.chip-btn.primary {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.chip-btn.primary:hover {
+  background: rgba(200, 178, 115, 0.15);
+}
+
 /* ---------- responsive ---------- */
 @media (max-width: 760px) {
   #app { flex-direction: column; }
