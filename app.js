@@ -47,13 +47,26 @@
     };
   }
 
-  function applyIcon(el, icon, size) {
+  // 原站 marker 颜色 = 分组配色（group.color）
+  function catColor(cat) {
+    if (!cat) return '#ffffff';
+    const g = state.data.groups.find((x) => x.id === cat.groupId);
+    return (g && g.color) || '#ffffff';
+  }
+
+  function applyIcon(el, icon, size, color) {
     const bg = iconBg(icon, size);
     if (!bg) return;
-    el.style.backgroundImage = `url(${state.data.meta.iconAtlas.url})`;
-    el.style.backgroundSize = bg.size;
-    el.style.backgroundPosition = bg.pos;
-    el.style.backgroundRepeat = 'no-repeat';
+    const url = `url(${state.data.meta.iconAtlas.url})`;
+    el.style.webkitMaskImage = url;
+    el.style.maskImage = url;
+    el.style.webkitMaskSize = bg.size;
+    el.style.maskSize = bg.size;
+    el.style.webkitMaskPosition = bg.pos;
+    el.style.maskPosition = bg.pos;
+    el.style.webkitMaskRepeat = 'no-repeat';
+    el.style.maskRepeat = 'no-repeat';
+    el.style.backgroundColor = color || '#ffffff';
   }
 
   // ---------- markdown 渲染（简化） ----------
@@ -196,7 +209,7 @@
         });
         const ico = document.createElement('span');
         ico.className = 'ico';
-        applyIcon(ico, cat.icon, 22);
+        applyIcon(ico, cat.icon, 22, catColor(cat));
         const name = document.createElement('span');
         name.className = 'name';
         name.textContent = catTitle(cat);
@@ -246,7 +259,7 @@
     const cat = state.data.categories[loc.categoryId];
     const el = document.createElement('div');
     el.className = 'pin';
-    if (cat) applyIcon(el, cat.icon, PIN_SIZE);
+    if (cat) applyIcon(el, cat.icon, PIN_SIZE, catColor(cat));
     el.title = locTitle(loc);
     const marker = new maplibregl.Marker({ element: el, anchor: 'center' })
       .setLngLat([loc.lng, loc.lat])
@@ -286,7 +299,7 @@
       ${media ? `<div class="d-media">${media}</div>` : ''}
     `;
     const ico = panel.querySelector('.d-ico');
-    if (cat) applyIcon(ico, cat.icon, 36);
+    if (cat) applyIcon(ico, cat.icon, 36, catColor(cat));
     panel.classList.remove('hidden');
     panel.querySelector('.d-close').addEventListener('click', () => {
       panel.classList.add('hidden');

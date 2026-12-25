@@ -54,6 +54,7 @@ const groups = rawMeta.groups.map((g) => ({
   title: g.title,
   titleZh: i18nStatic.groups[g.id] || g.title,
   order: g.order,
+  color: g.color ? '#' + g.color : '#ffffff',
   categoryIds: g.categories.map((c) => c.id),
 }));
 
