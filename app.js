@@ -43,6 +43,21 @@
     try { localStorage.setItem(DONE_KEY, JSON.stringify([...state.done])); } catch (e) { /* ignore */ }
   }
 
+  // ---------- 分类勾选状态（localStorage） ----------
+  const SELECTED_KEY = 'hk-selected';
+  function loadSelected() {
+    try {
+      const raw = localStorage.getItem(SELECTED_KEY);
+      if (!raw) return null;
+      const arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return null;
+      return arr.map(Number).filter((n) => Number.isFinite(n));
+    } catch (e) { return null; }
+  }
+  function saveSelected() {
+    try { localStorage.setItem(SELECTED_KEY, JSON.stringify([...state.selected])); } catch (e) { /* ignore */ }
+  }
+
   // ---------- 工具 ----------
   function pick(obj, zhField, enField) {
     if (!obj) return '';
@@ -230,6 +245,7 @@
         cb.addEventListener('change', () => {
           if (cb.checked) state.selected.add(cid);
           else state.selected.delete(cid);
+          saveSelected();
           refreshMarkers();
         });
         const ico = document.createElement('span');
@@ -364,6 +380,7 @@
     // 若被筛选隐藏，自动勾选其分类
     if (!state.selected.has(loc.categoryId)) {
       state.selected.add(loc.categoryId);
+      saveSelected();
       renderFilters();
       refreshMarkers();
     }
@@ -393,9 +410,17 @@
     if (!res.ok) throw new Error('加载数据失败: ' + res.status);
     state.data = await res.json();
     loadDone();
-    for (const cid of Object.keys(state.data.categories)) {
-      const n = Number(cid);
-      if (!DEFAULT_OFF.has(n)) state.selected.add(n);
+    // 分类勾选：优先恢复本地保存的状态，否则用默认（DEFAULT_OFF 不勾选）
+    const savedSelected = loadSelected();
+    if (savedSelected) {
+      for (const n of savedSelected) {
+        if (state.data.categories[n]) state.selected.add(n);
+      }
+    } else {
+      for (const cid of Object.keys(state.data.categories)) {
+        const n = Number(cid);
+        if (!DEFAULT_OFF.has(n)) state.selected.add(n);
+      }
     }
 
     initMap();
@@ -419,11 +444,13 @@
     });
     $('#select-all').addEventListener('click', () => {
       for (const cid of Object.keys(state.data.categories)) state.selected.add(Number(cid));
+      saveSelected();
       renderFilters();
       refreshMarkers();
     });
     $('#select-none').addEventListener('click', () => {
       state.selected.clear();
+      saveSelected();
       renderFilters();
       refreshMarkers();
     });
