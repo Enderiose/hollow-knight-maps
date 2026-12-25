@@ -14,10 +14,22 @@
     activeId: null,
     regionLayers: false,
     titlesLayer: false,
+    regionLabels: null,
   };
 
   const SPRITE_SIZE = 96; // atlas 中每个图标的像素尺寸
   const PIN_SIZE = 34;
+
+  // 默认不勾选的分类（数量多/信息杂，按需手动开启）
+  const DEFAULT_OFF = new Set([
+    11866, // 吉欧矿藏 Geo Deposit
+    11881, // 猎人日志 Journal Entry
+    11876, // 成就 Achievement
+    11862, // 护符 Charm
+    11851, // 灵魂图腾 Soul Totem
+    11853, // 低语之根 Whispering Root
+    11873, // 其他 Miscellaneous
+  ]);
 
   // ---------- 工具 ----------
   function pick(obj, zhField, enField) {
@@ -123,6 +135,7 @@
     map.on('load', () => {
       addBaseLayers();
       addRegionLayers();
+      addRegionTitles();
       $('#loading').classList.add('hidden');
     });
   }
@@ -130,7 +143,6 @@
   function addBaseLayers() {
     const meta = state.data.meta;
     const clean = meta.tileSets.find((t) => t.name === 'Clean') || meta.tileSets[1] || meta.tileSets[0];
-    const titles = meta.tileSets.find((t) => t.name === 'Titles') || meta.tileSets[0];
     const base = meta.tilesBaseUrl;
     map.addSource('clean', {
       type: 'raster',
@@ -140,14 +152,53 @@
       maxzoom: clean.maxZoom,
     });
     map.addLayer({ id: 'clean', type: 'raster', source: 'clean' });
-    map.addSource('titles', {
-      type: 'raster',
-      tiles: [`${base}${titles.pattern}`],
-      tileSize: 256,
-      minzoom: titles.minZoom,
-      maxzoom: titles.maxZoom,
-    });
-    map.addLayer({ id: 'titles', type: 'raster', source: 'titles', layout: { visibility: 'none' } });
+  }
+
+  // 区域中文标题（替代原站带英文标题的 Titles 底图）
+  function regionCenter(geom) {
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    const walk = (coords) => {
+      if (typeof coords[0] === 'number') {
+        const [x, y] = coords;
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      } else if (Array.isArray(coords)) {
+        coords.forEach(walk);
+      }
+    };
+    if (geom && geom.coordinates) walk(geom.coordinates);
+    if (!isFinite(minX)) return null;
+    return [(minX + maxX) / 2, (minY + maxY) / 2];
+  }
+
+  function addRegionTitles() {
+    state.regionLabels = [];
+    for (const r of state.data.regions) {
+      const c = regionCenter(r.geometry);
+      if (!c) continue;
+      const el = document.createElement('div');
+      el.className = 'region-label';
+      el.textContent = state.lang === 'zh' ? (r.titleZh || r.title) : r.title;
+      el.style.display = 'none';
+      const marker = new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat(c).addTo(map);
+      state.regionLabels.push({ marker, el, region: r });
+    }
+    updateRegionLabels();
+    map.on('zoom', updateRegionLabels);
+  }
+
+  function updateRegionLabels() {
+    if (!state.regionLabels) return;
+    const z = map.getZoom();
+    const size = Math.max(10, Math.min(44, 8 + (z - 8) * 4));
+    const show = state.titlesLayer;
+    for (const { el, region } of state.regionLabels) {
+      el.style.display = show ? 'block' : 'none';
+      el.style.fontSize = size + 'px';
+      el.textContent = state.lang === 'zh' ? (region.titleZh || region.title) : region.title;
+    }
   }
 
   function addRegionLayers() {
@@ -338,8 +389,10 @@
     $('#search').placeholder = state.lang === 'zh' ? '搜索地点、物品、首领…' : 'Search locations, items, bosses…';
     $('#select-all').textContent = state.lang === 'zh' ? '全选' : 'All';
     $('#select-none').textContent = state.lang === 'zh' ? '清空' : 'None';
+    $('#toggle-titles-text').textContent = state.lang === 'zh' ? '显示区域名（中文）' : 'Show region names';
     renderFilters();
     refreshMarkers();
+    updateRegionLabels();
     if (state.activeId) {
       const loc = data.locations.find((l) => l.id === state.activeId);
       if (loc) showDetail(loc);
@@ -351,7 +404,10 @@
     const res = await fetch('./data/map.json');
     if (!res.ok) throw new Error('加载数据失败: ' + res.status);
     state.data = await res.json();
-    for (const cid of Object.keys(state.data.categories)) state.selected.add(Number(cid));
+    for (const cid of Object.keys(state.data.categories)) {
+      const n = Number(cid);
+      if (!DEFAULT_OFF.has(n)) state.selected.add(n);
+    }
 
     initMap();
     renderFilters();
@@ -384,7 +440,7 @@
     });
     $('#toggle-titles').addEventListener('change', (e) => {
       state.titlesLayer = e.target.checked;
-      if (map.getLayer('titles')) map.setLayoutProperty('titles', 'visibility', e.target.checked ? 'visible' : 'none');
+      updateRegionLabels();
     });
     $('#toggle-regions').addEventListener('change', (e) => {
       state.regionLayers = e.target.checked;

@@ -49,12 +49,14 @@ function translateDescription(en) {
 }
 
 // ---- groups / categories ----
+// groupColors 可在 data/i18n/static.json 中覆盖源站分组色（例如深色底图上过暗的颜色）
+const groupColors = i18nStatic.groupColors || {};
 const groups = rawMeta.groups.map((g) => ({
   id: g.id,
   title: g.title,
   titleZh: i18nStatic.groups[g.id] || g.title,
   order: g.order,
-  color: g.color ? '#' + g.color : '#ffffff',
+  color: groupColors[g.id] || (g.color ? '#' + g.color : '#ffffff'),
   categoryIds: g.categories.map((c) => c.id),
 }));
 

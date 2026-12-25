@@ -262,6 +262,19 @@ a:hover { text-decoration: underline; }
   filter: drop-shadow(0 0 6px var(--accent)) drop-shadow(0 0 2px #fff);
 }
 
+/* ---------- region labels ---------- */
+.region-label {
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 2px;
+  text-shadow: 0 0 3px #000, 0 0 6px #000, 1px 1px 2px #000, -1px -1px 2px #000;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.92;
+}
+
 /* ---------- detail panel ---------- */
 .detail {
   position: absolute;
