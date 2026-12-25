@@ -38,10 +38,62 @@ a:hover { text-decoration: underline; }
   background: var(--panel);
   border-right: 1px solid var(--line);
   z-index: 10;
+  transition: margin-left 0.25s ease, height 0.25s ease;
+}
+
+#app.sidebar-hidden #sidebar {
+  margin-left: -330px;
 }
 
 .brand {
   padding: 14px 16px 8px;
+}
+.brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.icon-btn {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 8px;
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.icon-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.fab {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  z-index: 30;
+  background: rgba(18, 21, 29, 0.92);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+.fab:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.fab.hidden {
+  display: none;
 }
 .brand h1 {
   margin: 0;
@@ -298,6 +350,13 @@ a:hover { text-decoration: underline; }
     height: 46vh;
     border-right: none;
     border-bottom: 1px solid var(--line);
+  }
+  #app.sidebar-hidden #sidebar {
+    margin-left: 0;
+    height: 0;
+    min-height: 0;
+    border-bottom: none;
+    overflow: hidden;
   }
   #map-wrap { flex: 1; }
   .detail {

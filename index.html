@@ -13,7 +13,10 @@
   <div id="app">
     <aside id="sidebar">
       <header class="brand">
-        <h1>空洞骑士 · 圣巢互动地图</h1>
+        <div class="brand-row">
+          <h1>空洞骑士 · 圣巢互动地图</h1>
+          <button id="btn-collapse" class="icon-btn" title="收起菜单" aria-label="收起菜单">‹</button>
+        </div>
         <p class="sub">
           数据来源：<a href="https://mapgenie.io/hollow-knight/maps/hallownest" target="_blank" rel="noopener">MapGenie</a>
           · 社区汉化
@@ -42,6 +45,7 @@
 
     <main id="map-wrap">
       <div id="map"></div>
+      <button id="btn-expand" class="fab hidden" title="展开菜单" aria-label="展开菜单">☰ 菜单</button>
       <div id="detail" class="detail hidden" aria-live="polite"></div>
       <div id="loading">正在加载地图数据…</div>
     </main>

@@ -393,6 +393,22 @@
         if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', v);
       }
     });
+
+    // 侧边栏收起 / 展开
+    const app = $('#app');
+    const btnCollapse = $('#btn-collapse');
+    const btnExpand = $('#btn-expand');
+    function setSidebarHidden(hidden) {
+      app.classList.toggle('sidebar-hidden', hidden);
+      btnExpand.classList.toggle('hidden', !hidden);
+      try { localStorage.setItem('hk-sidebar-hidden', hidden ? '1' : '0'); } catch (e) { /* ignore */ }
+      setTimeout(() => { if (map) map.resize(); }, 280);
+    }
+    btnCollapse.addEventListener('click', () => setSidebarHidden(true));
+    btnExpand.addEventListener('click', () => setSidebarHidden(false));
+    try {
+      if (localStorage.getItem('hk-sidebar-hidden') === '1') setSidebarHidden(true);
+    } catch (e) { /* ignore */ }
   }
 
   main().catch((err) => {
