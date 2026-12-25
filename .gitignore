@@ -1,0 +1,6 @@
+# 临时工作目录（抓取/翻译中间文件）
+_work/
+_probe/
+node_modules/
+*.log
+.DS_Store

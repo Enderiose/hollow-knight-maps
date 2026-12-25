@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>空洞骑士 · 圣巢互动地图（汉化）</title>
+  <meta name="description" content="Hollow Knight（空洞骑士）圣巢互动地图中文版，数据来源 MapGenie。" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <header class="brand">
+        <h1>空洞骑士 · 圣巢互动地图</h1>
+        <p class="sub">
+          数据来源：<a href="https://mapgenie.io/hollow-knight/maps/hallownest" target="_blank" rel="noopener">MapGenie</a>
+          · 社区汉化
+        </p>
+      </header>
+
+      <div class="search-row">
+        <input id="search" type="search" placeholder="搜索地点、物品、首领…" autocomplete="off" />
+        <button id="lang-btn" class="chip-btn" title="切换语言">中 / EN</button>
+      </div>
+
+      <div class="toolbar">
+        <button id="select-all" class="chip-btn">全选</button>
+        <button id="select-none" class="chip-btn">清空</button>
+        <label class="toggle"><input type="checkbox" id="toggle-titles" /> 带标题底图</label>
+        <label class="toggle"><input type="checkbox" id="toggle-regions" /> 区域边界</label>
+      </div>
+
+      <div id="filters" class="filters"></div>
+
+      <footer class="foot">
+        <span id="count-info"></span>
+        <a href="https://mapgenie.io/hollow-knight/maps/hallownest" target="_blank" rel="noopener">原站</a>
+      </footer>
+    </aside>
+
+    <main id="map-wrap">
+      <div id="map"></div>
+      <div id="detail" class="detail hidden" aria-live="polite"></div>
+      <div id="loading">正在加载地图数据…</div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

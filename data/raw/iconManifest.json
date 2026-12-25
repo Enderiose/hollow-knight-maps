@@ -1,0 +1,949 @@
+{
+ "schema": 1,
+ "game": {
+  "id": 202,
+  "slug": "hollow-knight"
+ },
+ "version": 1,
+ "built_at": "2026-11-09T13:25:27+00:00",
+ "format": "svg",
+ "atlas": {
+  "url": "https://media.mapgenie.io/v2/assets/prod/games/hollow-knight/icon-set/build/v1/atlas.png",
+  "sprite": "https://media.mapgenie.io/v2/assets/prod/games/hollow-knight/icon-set/build/v1/atlas",
+  "width": 792,
+  "height": 840
+ },
+ "glyphs": {
+  "g.ability.ffffff": {
+   "x": 0,
+   "y": 0,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.achievement.ffffff": {
+   "x": 96,
+   "y": 0,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.arcane_egg.ffffff": {
+   "x": 192,
+   "y": 0,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.area.ffffff": {
+   "x": 288,
+   "y": 0,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.bench.ffffff": {
+   "x": 384,
+   "y": 0,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.boss.ffffff": {
+   "x": 480,
+   "y": 0,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.breakable_surface.ffffff": {
+   "x": 576,
+   "y": 0,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.captive_grub.ffffff": {
+   "x": 672,
+   "y": 0,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.charm.ffffff": {
+   "x": 0,
+   "y": 96,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.charm_notch.ffffff": {
+   "x": 96,
+   "y": 96,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.dreamer.ffffff": {
+   "x": 192,
+   "y": 96,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.easter_egg.ffffff": {
+   "x": 288,
+   "y": 96,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.geo_deposit.ffffff": {
+   "x": 384,
+   "y": 96,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.grimm_troupe.ffffff": {
+   "x": 480,
+   "y": 96,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.hallownest_seal.ffffff": {
+   "x": 576,
+   "y": 96,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.hot_spring.ffffff": {
+   "x": 672,
+   "y": 96,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.journal_entry.ffffff": {
+   "x": 0,
+   "y": 192,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.kings_idol.ffffff": {
+   "x": 96,
+   "y": 192,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.lever.ffffff": {
+   "x": 192,
+   "y": 192,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.lifeblood_cocoon.ffffff": {
+   "x": 288,
+   "y": 192,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.lore.ffffff": {
+   "x": 384,
+   "y": 192,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.mask_shard.ffffff": {
+   "x": 480,
+   "y": 192,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.miscellaneous.ffffff": {
+   "x": 576,
+   "y": 192,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.nail_art.ffffff": {
+   "x": 672,
+   "y": 192,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.npc.ffffff": {
+   "x": 0,
+   "y": 288,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.pale_ore.ffffff": {
+   "x": 96,
+   "y": 288,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.quest.ffffff": {
+   "x": 192,
+   "y": 288,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.quest_item.ffffff": {
+   "x": 288,
+   "y": 288,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.rancid_egg.ffffff": {
+   "x": 384,
+   "y": 288,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.shade_gate.ffffff": {
+   "x": 480,
+   "y": 288,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.shortcut.ffffff": {
+   "x": 576,
+   "y": 288,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.soul_totem.ffffff": {
+   "x": 672,
+   "y": 288,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.spell.ffffff": {
+   "x": 0,
+   "y": 384,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.stag_station.ffffff": {
+   "x": 96,
+   "y": 384,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.tram_station.ffffff": {
+   "x": 192,
+   "y": 384,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.treasure_chest.ffffff": {
+   "x": 288,
+   "y": 384,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.trial.ffffff": {
+   "x": 384,
+   "y": 384,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.vendor.ffffff": {
+   "x": 480,
+   "y": 384,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.vessel_fragment.ffffff": {
+   "x": 576,
+   "y": 384,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.wanderers_journal.ffffff": {
+   "x": 672,
+   "y": 384,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.warriors_dream.ffffff": {
+   "x": 0,
+   "y": 480,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  },
+  "g.whispering_root.ffffff": {
+   "x": 96,
+   "y": 480,
+   "w": 96,
+   "h": 96,
+   "ratio": 2
+  }
+ },
+ "markers": {
+  "m.ability.a11c46eb": {
+   "x": 726,
+   "y": 576,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.achievement.6152a74f": {
+   "x": 330,
+   "y": 664,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.arcane_egg.a024cf60": {
+   "x": 198,
+   "y": 752,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.area.fe4d2013": {
+   "x": 192,
+   "y": 480,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.bench.bbf05b2c": {
+   "x": 456,
+   "y": 480,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.boss.e322959b": {
+   "x": 396,
+   "y": 752,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.breakable_surface.c60b61d9": {
+   "x": 660,
+   "y": 752,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.captive_grub.6b4c100a": {
+   "x": 132,
+   "y": 576,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.charm.92004cf9": {
+   "x": 198,
+   "y": 576,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.charm_notch.64f8f0d6": {
+   "x": 726,
+   "y": 664,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.dreamer.a976c00b": {
+   "x": 66,
+   "y": 576,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.easter_egg.963c27cd": {
+   "x": 198,
+   "y": 664,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.geo_deposit.f8c0bdf2": {
+   "x": 462,
+   "y": 576,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.grimm_troupe.84bfcc79": {
+   "x": 264,
+   "y": 752,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.hallownest_seal.639ca161": {
+   "x": 66,
+   "y": 752,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.hot_spring.2664b6b0": {
+   "x": 720,
+   "y": 480,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.journal_entry.4da2d72d": {
+   "x": 660,
+   "y": 664,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.kings_idol.e5dfd0b5": {
+   "x": 132,
+   "y": 752,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.lever.c234a95e": {
+   "x": 462,
+   "y": 664,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.lifeblood_cocoon.08510618": {
+   "x": 324,
+   "y": 480,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.lore.a4555afb": {
+   "x": 264,
+   "y": 664,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.mask_shard.113991c1": {
+   "x": 264,
+   "y": 576,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.miscellaneous.086b3ae5": {
+   "x": 132,
+   "y": 664,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.miscellaneous.5e3befba": {
+   "x": 726,
+   "y": 752,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.nail_art.0f2fa7be": {
+   "x": 66,
+   "y": 664,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.none.91c30025": {
+   "x": 330,
+   "y": 752,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.none.b670d598": {
+   "x": 660,
+   "y": 576,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.npc.e0babaa2": {
+   "x": 594,
+   "y": 664,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.pale_ore.9254d64e": {
+   "x": 528,
+   "y": 576,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.quest.77748c43": {
+   "x": 462,
+   "y": 752,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.quest_item.1dfec920": {
+   "x": 594,
+   "y": 752,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.rancid_egg.ed47f38b": {
+   "x": 594,
+   "y": 576,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.shade_gate.686f0b77": {
+   "x": 396,
+   "y": 664,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.shortcut.9e2ac021": {
+   "x": 528,
+   "y": 664,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.soul_totem.c156c51a": {
+   "x": 258,
+   "y": 480,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.spell.8e7a2464": {
+   "x": 0,
+   "y": 664,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.stag_station.d1d6f91d": {
+   "x": 588,
+   "y": 480,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.tram_station.494e3ff1": {
+   "x": 654,
+   "y": 480,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.treasure_chest.020709eb": {
+   "x": 396,
+   "y": 576,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.trial.6ce0885b": {
+   "x": 528,
+   "y": 752,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.vendor.1f71b7ea": {
+   "x": 522,
+   "y": 480,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.vessel_fragment.992c1c2b": {
+   "x": 330,
+   "y": 576,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.wanderers_journal.00165be9": {
+   "x": 0,
+   "y": 752,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.warriors_dream.37aa3c0d": {
+   "x": 0,
+   "y": 576,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  },
+  "m.whispering_root.1536a9ee": {
+   "x": 390,
+   "y": 480,
+   "w": 66,
+   "h": 88,
+   "ratio": 2,
+   "anchor": "bottom"
+  }
+ },
+ "icons": {
+  "ability": "g.ability.ffffff",
+  "achievement": "g.achievement.ffffff",
+  "arcane_egg": "g.arcane_egg.ffffff",
+  "area": "g.area.ffffff",
+  "bench": "g.bench.ffffff",
+  "boss": "g.boss.ffffff",
+  "breakable_surface": "g.breakable_surface.ffffff",
+  "captive_grub": "g.captive_grub.ffffff",
+  "charm": "g.charm.ffffff",
+  "charm_notch": "g.charm_notch.ffffff",
+  "dreamer": "g.dreamer.ffffff",
+  "easter_egg": "g.easter_egg.ffffff",
+  "geo_deposit": "g.geo_deposit.ffffff",
+  "grimm_troupe": "g.grimm_troupe.ffffff",
+  "hallownest_seal": "g.hallownest_seal.ffffff",
+  "hot_spring": "g.hot_spring.ffffff",
+  "journal_entry": "g.journal_entry.ffffff",
+  "kings_idol": "g.kings_idol.ffffff",
+  "lever": "g.lever.ffffff",
+  "lifeblood_cocoon": "g.lifeblood_cocoon.ffffff",
+  "lore": "g.lore.ffffff",
+  "mask_shard": "g.mask_shard.ffffff",
+  "miscellaneous": "g.miscellaneous.ffffff",
+  "nail_art": "g.nail_art.ffffff",
+  "npc": "g.npc.ffffff",
+  "pale_ore": "g.pale_ore.ffffff",
+  "quest": "g.quest.ffffff",
+  "quest_item": "g.quest_item.ffffff",
+  "rancid_egg": "g.rancid_egg.ffffff",
+  "shade_gate": "g.shade_gate.ffffff",
+  "shortcut": "g.shortcut.ffffff",
+  "soul_totem": "g.soul_totem.ffffff",
+  "spell": "g.spell.ffffff",
+  "stag_station": "g.stag_station.ffffff",
+  "tram_station": "g.tram_station.ffffff",
+  "treasure_chest": "g.treasure_chest.ffffff",
+  "trial": "g.trial.ffffff",
+  "vendor": "g.vendor.ffffff",
+  "vessel_fragment": "g.vessel_fragment.ffffff",
+  "wanderers_journal": "g.wanderers_journal.ffffff",
+  "warriors_dream": "g.warriors_dream.ffffff",
+  "whispering_root": "g.whispering_root.ffffff"
+ },
+ "categories": {
+  "11850": {
+   "icon": "area",
+   "glyph": "g.area.ffffff",
+   "marker": "m.area.fe4d2013"
+  },
+  "11851": {
+   "icon": "soul_totem",
+   "glyph": "g.soul_totem.ffffff",
+   "marker": "m.soul_totem.c156c51a"
+  },
+  "11852": {
+   "icon": "lifeblood_cocoon",
+   "glyph": "g.lifeblood_cocoon.ffffff",
+   "marker": "m.lifeblood_cocoon.08510618"
+  },
+  "11853": {
+   "icon": "whispering_root",
+   "glyph": "g.whispering_root.ffffff",
+   "marker": "m.whispering_root.1536a9ee"
+  },
+  "11854": {
+   "icon": "bench",
+   "glyph": "g.bench.ffffff",
+   "marker": "m.bench.bbf05b2c"
+  },
+  "11855": {
+   "icon": "vendor",
+   "glyph": "g.vendor.ffffff",
+   "marker": "m.vendor.1f71b7ea"
+  },
+  "11856": {
+   "icon": "stag_station",
+   "glyph": "g.stag_station.ffffff",
+   "marker": "m.stag_station.d1d6f91d"
+  },
+  "11857": {
+   "icon": "tram_station",
+   "glyph": "g.tram_station.ffffff",
+   "marker": "m.tram_station.494e3ff1"
+  },
+  "11858": {
+   "icon": "hot_spring",
+   "glyph": "g.hot_spring.ffffff",
+   "marker": "m.hot_spring.2664b6b0"
+  },
+  "11859": {
+   "icon": "warriors_dream",
+   "glyph": "g.warriors_dream.ffffff",
+   "marker": "m.warriors_dream.37aa3c0d"
+  },
+  "11860": {
+   "icon": "dreamer",
+   "glyph": "g.dreamer.ffffff",
+   "marker": "m.dreamer.a976c00b"
+  },
+  "11861": {
+   "icon": "captive_grub",
+   "glyph": "g.captive_grub.ffffff",
+   "marker": "m.captive_grub.6b4c100a"
+  },
+  "11862": {
+   "icon": "charm",
+   "glyph": "g.charm.ffffff",
+   "marker": "m.charm.92004cf9"
+  },
+  "11863": {
+   "icon": "mask_shard",
+   "glyph": "g.mask_shard.ffffff",
+   "marker": "m.mask_shard.113991c1"
+  },
+  "11864": {
+   "icon": "vessel_fragment",
+   "glyph": "g.vessel_fragment.ffffff",
+   "marker": "m.vessel_fragment.992c1c2b"
+  },
+  "11865": {
+   "icon": "treasure_chest",
+   "glyph": "g.treasure_chest.ffffff",
+   "marker": "m.treasure_chest.020709eb"
+  },
+  "11866": {
+   "icon": "geo_deposit",
+   "glyph": "g.geo_deposit.ffffff",
+   "marker": "m.geo_deposit.f8c0bdf2"
+  },
+  "11867": {
+   "icon": "pale_ore",
+   "glyph": "g.pale_ore.ffffff",
+   "marker": "m.pale_ore.9254d64e"
+  },
+  "11868": {
+   "icon": "rancid_egg",
+   "glyph": "g.rancid_egg.ffffff",
+   "marker": "m.rancid_egg.ed47f38b"
+  },
+  "11869": {
+   "icon": "relic",
+   "glyph": null,
+   "marker": "m.none.b670d598"
+  },
+  "11870": {
+   "icon": "ability",
+   "glyph": "g.ability.ffffff",
+   "marker": "m.ability.a11c46eb"
+  },
+  "11871": {
+   "icon": "spell",
+   "glyph": "g.spell.ffffff",
+   "marker": "m.spell.8e7a2464"
+  },
+  "11872": {
+   "icon": "nail_art",
+   "glyph": "g.nail_art.ffffff",
+   "marker": "m.nail_art.0f2fa7be"
+  },
+  "11873": {
+   "icon": "miscellaneous",
+   "glyph": "g.miscellaneous.ffffff",
+   "marker": "m.miscellaneous.086b3ae5"
+  },
+  "11874": {
+   "icon": "easter_egg",
+   "glyph": "g.easter_egg.ffffff",
+   "marker": "m.easter_egg.963c27cd"
+  },
+  "11875": {
+   "icon": "lore",
+   "glyph": "g.lore.ffffff",
+   "marker": "m.lore.a4555afb"
+  },
+  "11876": {
+   "icon": "achievement",
+   "glyph": "g.achievement.ffffff",
+   "marker": "m.achievement.6152a74f"
+  },
+  "11877": {
+   "icon": "shade_gate",
+   "glyph": "g.shade_gate.ffffff",
+   "marker": "m.shade_gate.686f0b77"
+  },
+  "11878": {
+   "icon": "lever",
+   "glyph": "g.lever.ffffff",
+   "marker": "m.lever.c234a95e"
+  },
+  "11879": {
+   "icon": "shortcut",
+   "glyph": "g.shortcut.ffffff",
+   "marker": "m.shortcut.9e2ac021"
+  },
+  "11880": {
+   "icon": "npc",
+   "glyph": "g.npc.ffffff",
+   "marker": "m.npc.e0babaa2"
+  },
+  "11881": {
+   "icon": "journal_entry",
+   "glyph": "g.journal_entry.ffffff",
+   "marker": "m.journal_entry.4da2d72d"
+  },
+  "11882": {
+   "icon": "charm_notch",
+   "glyph": "g.charm_notch.ffffff",
+   "marker": "m.charm_notch.64f8f0d6"
+  },
+  "11883": {
+   "icon": "wanderers_journal",
+   "glyph": "g.wanderers_journal.ffffff",
+   "marker": "m.wanderers_journal.00165be9"
+  },
+  "11884": {
+   "icon": "hallownest_seal",
+   "glyph": "g.hallownest_seal.ffffff",
+   "marker": "m.hallownest_seal.639ca161"
+  },
+  "11885": {
+   "icon": "kings_idol",
+   "glyph": "g.kings_idol.ffffff",
+   "marker": "m.kings_idol.e5dfd0b5"
+  },
+  "11886": {
+   "icon": "arcane_egg",
+   "glyph": "g.arcane_egg.ffffff",
+   "marker": "m.arcane_egg.a024cf60"
+  },
+  "11887": {
+   "icon": "grimm_troupe",
+   "glyph": "g.grimm_troupe.ffffff",
+   "marker": "m.grimm_troupe.84bfcc79"
+  },
+  "11888": {
+   "icon": "placeholder_9",
+   "glyph": null,
+   "marker": "m.none.91c30025"
+  },
+  "11889": {
+   "icon": "boss",
+   "glyph": "g.boss.ffffff",
+   "marker": "m.boss.e322959b"
+  },
+  "11890": {
+   "icon": "quest",
+   "glyph": "g.quest.ffffff",
+   "marker": "m.quest.77748c43"
+  },
+  "11891": {
+   "icon": "trial",
+   "glyph": "g.trial.ffffff",
+   "marker": "m.trial.6ce0885b"
+  },
+  "11892": {
+   "icon": "quest_item",
+   "glyph": "g.quest_item.ffffff",
+   "marker": "m.quest_item.1dfec920"
+  },
+  "14870": {
+   "icon": "breakable_surface",
+   "glyph": "g.breakable_surface.ffffff",
+   "marker": "m.breakable_surface.c60b61d9"
+  }
+ },
+ "tags": {},
+ "fallback": {
+  "glyph": "g.miscellaneous.ffffff",
+  "marker": "m.miscellaneous.5e3befba"
+ },
+ "fixed_marker_size": {
+  "default": false,
+  "by_map": {}
+ }
+}

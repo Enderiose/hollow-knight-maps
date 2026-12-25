@@ -1,0 +1,390 @@
+/* 空洞骑士 · 圣巢互动地图（汉化）
+ * 数据来源：https://mapgenie.io/hollow-knight/maps/hallownest
+ */
+(function () {
+  'use strict';
+
+  const $ = (sel) => document.querySelector(sel);
+  const state = {
+    data: null,
+    lang: 'zh',
+    selected: new Set(),
+    query: '',
+    markers: new Map(), // locationId -> { marker, el }
+    activeId: null,
+    regionLayers: false,
+    titlesLayer: false,
+  };
+
+  const SPRITE_SIZE = 96; // atlas 中每个图标的像素尺寸
+  const PIN_SIZE = 34;
+
+  // ---------- 工具 ----------
+  function pick(obj, zhField, enField) {
+    if (!obj) return '';
+    return state.lang === 'zh' ? (obj[zhField] || obj[enField] || '') : (obj[enField] || obj[zhField] || '');
+  }
+  function locTitle(loc) {
+    return state.lang === 'zh' ? (loc.titleZh || loc.title) : loc.title;
+  }
+  function locDesc(loc) {
+    return state.lang === 'zh' ? (loc.descriptionZh || loc.description) : loc.description;
+  }
+  function catTitle(cat) {
+    return state.lang === 'zh' ? (cat.titleZh || cat.title) : cat.title;
+  }
+  function catInfo(cat) {
+    return state.lang === 'zh' ? (cat.infoZh || cat.info) : cat.info;
+  }
+
+  function iconBg(icon, size) {
+    const g = state.data.meta.glyphs['g.' + icon + '.ffffff'];
+    if (!g) return null;
+    const scale = size / SPRITE_SIZE;
+    return {
+      size: `${state.data.meta.iconAtlas.width * scale}px ${state.data.meta.iconAtlas.height * scale}px`,
+      pos: `-${g.x * scale}px -${g.y * scale}px`,
+    };
+  }
+
+  function applyIcon(el, icon, size) {
+    const bg = iconBg(icon, size);
+    if (!bg) return;
+    el.style.backgroundImage = `url(${state.data.meta.iconAtlas.url})`;
+    el.style.backgroundSize = bg.size;
+    el.style.backgroundPosition = bg.pos;
+    el.style.backgroundRepeat = 'no-repeat';
+  }
+
+  // ---------- markdown 渲染（简化） ----------
+  function escapeHtml(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function mdToHtml(src) {
+    if (!src) return '';
+    let s = escapeHtml(src);
+    // 链接
+    s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, text, url) => {
+      if (url.startsWith('?')) return `<a href="${url}" data-internal="1">${text}</a>`;
+      return `<a href="${url}" target="_blank" rel="noopener">${text}</a>`;
+    });
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/(^|[^a-zA-Z0-9])_([^_]+)_/g, '$1<em>$2</em>');
+    // 按行处理
+    const lines = s.split('\n');
+    let html = '';
+    let inList = false;
+    for (const raw of lines) {
+      const line = raw.replace(/\s+$/, '');
+      const m = line.match(/^\s*-\s+(.*)$/);
+      if (m) {
+        if (!inList) { html += '<ul>'; inList = true; }
+        html += `<li>${m[1]}</li>`;
+      } else {
+        if (inList) { html += '</ul>'; inList = false; }
+        if (line === '') html += '<div style="height:6px"></div>';
+        else html += `<p>${line}</p>`;
+      }
+    }
+    if (inList) html += '</ul>';
+    return html;
+  }
+
+  // ---------- 地图 ----------
+  let map = null;
+
+  function initMap() {
+    const meta = state.data.meta;
+    map = new maplibregl.Map({
+      container: 'map',
+      style: { version: 8, sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#0a0c11' } }] },
+      center: [meta.startLng, meta.startLat],
+      zoom: meta.initialZoom,
+      minZoom: 8,
+      maxZoom: 15,
+      attributionControl: false,
+      dragRotate: false,
+      pitchWithRotate: false,
+    });
+
+    map.on('load', () => {
+      addBaseLayers();
+      addRegionLayers();
+      $('#loading').classList.add('hidden');
+    });
+  }
+
+  function addBaseLayers() {
+    const meta = state.data.meta;
+    const clean = meta.tileSets.find((t) => t.name === 'Clean') || meta.tileSets[1] || meta.tileSets[0];
+    const titles = meta.tileSets.find((t) => t.name === 'Titles') || meta.tileSets[0];
+    const base = meta.tilesBaseUrl;
+    map.addSource('clean', {
+      type: 'raster',
+      tiles: [`${base}${clean.pattern}`],
+      tileSize: 256,
+      minzoom: clean.minZoom,
+      maxzoom: clean.maxZoom,
+    });
+    map.addLayer({ id: 'clean', type: 'raster', source: 'clean' });
+    map.addSource('titles', {
+      type: 'raster',
+      tiles: [`${base}${titles.pattern}`],
+      tileSize: 256,
+      minzoom: titles.minZoom,
+      maxzoom: titles.maxZoom,
+    });
+    map.addLayer({ id: 'titles', type: 'raster', source: 'titles', layout: { visibility: 'none' } });
+  }
+
+  function addRegionLayers() {
+    const features = state.data.regions
+      .filter((r) => r.geometry)
+      .map((r) => ({
+        type: 'Feature',
+        geometry: r.geometry,
+        properties: { id: r.id, title: r.titleZh || r.title },
+      }));
+    map.addSource('regions', { type: 'geojson', data: { type: 'FeatureCollection', features } });
+    map.addLayer({
+      id: 'regions-fill',
+      type: 'fill',
+      source: 'regions',
+      layout: { visibility: 'none' },
+      paint: { 'fill-color': '#7ea6d8', 'fill-opacity': 0.08 },
+    });
+    map.addLayer({
+      id: 'regions-line',
+      type: 'line',
+      source: 'regions',
+      layout: { visibility: 'none' },
+      paint: { 'line-color': '#7ea6d8', 'line-opacity': 0.55, 'line-width': 1 },
+    });
+  }
+
+  // ---------- 筛选器 ----------
+  function renderFilters() {
+    const data = state.data;
+    const box = $('#filters');
+    box.innerHTML = '';
+    const counts = {};
+    for (const loc of data.locations) counts[loc.categoryId] = (counts[loc.categoryId] || 0) + 1;
+
+    for (const g of data.groups) {
+      const details = document.createElement('details');
+      details.className = 'group';
+      details.open = true;
+      const summary = document.createElement('summary');
+      summary.textContent = pick(g, 'titleZh', 'title');
+      details.appendChild(summary);
+
+      const list = document.createElement('div');
+      list.className = 'cat-list';
+      for (const cid of g.categoryIds) {
+        const cat = data.categories[cid];
+        if (!cat) continue;
+        const row = document.createElement('label');
+        row.className = 'cat';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = state.selected.has(cid);
+        cb.dataset.cid = cid;
+        cb.addEventListener('change', () => {
+          if (cb.checked) state.selected.add(cid);
+          else state.selected.delete(cid);
+          refreshMarkers();
+        });
+        const ico = document.createElement('span');
+        ico.className = 'ico';
+        applyIcon(ico, cat.icon, 22);
+        const name = document.createElement('span');
+        name.className = 'name';
+        name.textContent = catTitle(cat);
+        name.title = catInfo(cat) || '';
+        const num = document.createElement('span');
+        num.className = 'num';
+        num.textContent = counts[cid] || 0;
+        row.append(cb, ico, name, num);
+        list.appendChild(row);
+      }
+      details.appendChild(list);
+      box.appendChild(details);
+    }
+  }
+
+  // ---------- 标记 ----------
+  function refreshMarkers() {
+    const q = state.query.trim().toLowerCase();
+    const data = state.data;
+    const visible = [];
+    for (const loc of data.locations) {
+      const okCat = state.selected.has(loc.categoryId);
+      let okQuery = true;
+      if (q) {
+        okQuery = (loc.title || '').toLowerCase().includes(q) || (loc.titleZh || '').toLowerCase().includes(q);
+      }
+      if (okCat && okQuery) visible.push(loc);
+    }
+    const visIds = new Set(visible.map((l) => l.id));
+
+    // 移除不可见
+    for (const [id, rec] of state.markers) {
+      if (!visIds.has(id)) {
+        rec.marker.remove();
+        state.markers.delete(id);
+      }
+    }
+    // 添加可见
+    for (const loc of visible) {
+      if (state.markers.has(loc.id)) continue;
+      createMarker(loc);
+    }
+    $('#count-info').textContent = `显示 ${visible.length} / ${data.locations.length} 个标记`;
+  }
+
+  function createMarker(loc) {
+    const cat = state.data.categories[loc.categoryId];
+    const el = document.createElement('div');
+    el.className = 'pin';
+    if (cat) applyIcon(el, cat.icon, PIN_SIZE);
+    el.title = locTitle(loc);
+    const marker = new maplibregl.Marker({ element: el, anchor: 'center' })
+      .setLngLat([loc.lng, loc.lat])
+      .addTo(map);
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showDetail(loc);
+    });
+    state.markers.set(loc.id, { marker, el });
+  }
+
+  // ---------- 详情 ----------
+  function showDetail(loc) {
+    const data = state.data;
+    const cat = data.categories[loc.categoryId];
+    const panel = $('#detail');
+    state.activeId = loc.id;
+
+    // 高亮
+    for (const [id, rec] of state.markers) {
+      rec.el.classList.toggle('active', id === loc.id);
+    }
+
+    const desc = locDesc(loc);
+    const media = (loc.media || []).map((m) => `<img src="${escapeHtml(m.url)}" loading="lazy" alt="" />`).join('');
+    panel.innerHTML = `
+      <button class="d-close" title="关闭">×</button>
+      <div class="d-head">
+        <span class="d-ico"></span>
+        <div>
+          <h2>${escapeHtml(locTitle(loc))}</h2>
+          <div class="d-en">${escapeHtml(loc.title)}</div>
+          ${cat ? `<span class="d-cat">${escapeHtml(catTitle(cat))}</span>` : ''}
+        </div>
+      </div>
+      ${desc ? `<div class="d-desc">${mdToHtml(desc)}</div>` : ''}
+      ${media ? `<div class="d-media">${media}</div>` : ''}
+    `;
+    const ico = panel.querySelector('.d-ico');
+    if (cat) applyIcon(ico, cat.icon, 36);
+    panel.classList.remove('hidden');
+    panel.querySelector('.d-close').addEventListener('click', () => {
+      panel.classList.add('hidden');
+      for (const [, rec] of state.markers) rec.el.classList.remove('active');
+      state.activeId = null;
+    });
+    // 站内链接
+    panel.querySelectorAll('a[data-internal]').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        const id = (a.getAttribute('href').match(/locationIds=(\d+)/) || [])[1];
+        if (id) focusLocation(Number(id));
+      });
+    });
+
+    map.easeTo({ center: [loc.lng, loc.lat], zoom: Math.max(map.getZoom(), 13), duration: 400 });
+  }
+
+  function focusLocation(id) {
+    const loc = state.data.locations.find((l) => l.id === id);
+    if (!loc) return;
+    // 若被筛选隐藏，自动勾选其分类
+    if (!state.selected.has(loc.categoryId)) {
+      state.selected.add(loc.categoryId);
+      renderFilters();
+      refreshMarkers();
+    }
+    showDetail(loc);
+  }
+
+  // ---------- 语言 ----------
+  function applyLang() {
+    const data = state.data;
+    document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
+    document.querySelector('.brand h1').textContent = state.lang === 'zh' ? '空洞骑士 · 圣巢互动地图' : 'Hollow Knight · Hallownest Map';
+    $('#search').placeholder = state.lang === 'zh' ? '搜索地点、物品、首领…' : 'Search locations, items, bosses…';
+    $('#select-all').textContent = state.lang === 'zh' ? '全选' : 'All';
+    $('#select-none').textContent = state.lang === 'zh' ? '清空' : 'None';
+    renderFilters();
+    refreshMarkers();
+    if (state.activeId) {
+      const loc = data.locations.find((l) => l.id === state.activeId);
+      if (loc) showDetail(loc);
+    }
+  }
+
+  // ---------- 启动 ----------
+  async function main() {
+    const res = await fetch('./data/map.json');
+    if (!res.ok) throw new Error('加载数据失败: ' + res.status);
+    state.data = await res.json();
+    for (const cid of Object.keys(state.data.categories)) state.selected.add(Number(cid));
+
+    initMap();
+    renderFilters();
+
+    map.on('load', () => {
+      refreshMarkers();
+      // URL 参数 ?locationIds=123
+      const params = new URLSearchParams(location.search);
+      const ids = (params.get('locationIds') || '').split(',').filter(Boolean).map(Number);
+      if (ids.length) focusLocation(ids[0]);
+    });
+
+    $('#search').addEventListener('input', (e) => {
+      state.query = e.target.value;
+      refreshMarkers();
+    });
+    $('#lang-btn').addEventListener('click', () => {
+      state.lang = state.lang === 'zh' ? 'en' : 'zh';
+      applyLang();
+    });
+    $('#select-all').addEventListener('click', () => {
+      for (const cid of Object.keys(state.data.categories)) state.selected.add(Number(cid));
+      renderFilters();
+      refreshMarkers();
+    });
+    $('#select-none').addEventListener('click', () => {
+      state.selected.clear();
+      renderFilters();
+      refreshMarkers();
+    });
+    $('#toggle-titles').addEventListener('change', (e) => {
+      state.titlesLayer = e.target.checked;
+      if (map.getLayer('titles')) map.setLayoutProperty('titles', 'visibility', e.target.checked ? 'visible' : 'none');
+    });
+    $('#toggle-regions').addEventListener('change', (e) => {
+      state.regionLayers = e.target.checked;
+      const v = e.target.checked ? 'visible' : 'none';
+      for (const id of ['regions-fill', 'regions-line']) {
+        if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', v);
+      }
+    });
+  }
+
+  main().catch((err) => {
+    console.error(err);
+    const el = $('#loading');
+    if (el) el.textContent = '加载失败：' + err.message;
+  });
+})();
