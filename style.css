@@ -340,6 +340,23 @@ a:hover { text-decoration: underline; }
   border-radius: 8px;
   border: 1px solid var(--line);
 }
+.detail .d-done {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 8px 12px;
+  background: rgba(124, 140, 176, 0.14);
+  border: 1px solid rgba(124, 140, 176, 0.45);
+  color: #cdd5e3;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.detail .d-done:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(200, 178, 115, 0.12);
+}
 
 /* ---------- responsive ---------- */
 @media (max-width: 760px) {

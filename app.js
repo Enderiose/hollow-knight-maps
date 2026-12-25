@@ -14,6 +14,7 @@
     activeId: null,
     regionLayers: false,
     titlesLayer: false,
+    done: new Set(), // 已完成的标记 id（本地存储）
   };
 
   const SPRITE_SIZE = 96; // atlas 中每个图标的像素尺寸
@@ -29,6 +30,18 @@
     11853, // 低语之根 Whispering Root
     11873, // 其他 Miscellaneous
   ]);
+
+  // ---------- 已完成标记（localStorage） ----------
+  const DONE_KEY = 'hk-done';
+  function loadDone() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(DONE_KEY) || '[]');
+      if (Array.isArray(arr)) for (const id of arr) state.done.add(Number(id));
+    } catch (e) { /* ignore */ }
+  }
+  function saveDone() {
+    try { localStorage.setItem(DONE_KEY, JSON.stringify([...state.done])); } catch (e) { /* ignore */ }
+  }
 
   // ---------- 工具 ----------
   function pick(obj, zhField, enField) {
@@ -243,7 +256,7 @@
     const data = state.data;
     const visible = [];
     for (const loc of data.locations) {
-      const okCat = state.selected.has(loc.categoryId);
+      const okCat = state.selected.has(loc.categoryId) && !state.done.has(loc.id);
       let okQuery = true;
       if (q) {
         okQuery = (loc.title || '').toLowerCase().includes(q) || (loc.titleZh || '').toLowerCase().includes(q);
@@ -264,7 +277,10 @@
       if (state.markers.has(loc.id)) continue;
       createMarker(loc);
     }
-    $('#count-info').textContent = `显示 ${visible.length} / ${data.locations.length} 个标记`;
+    $('#count-info').textContent = (state.lang === 'zh'
+      ? `显示 ${visible.length} / ${data.locations.length} 个标记`
+      : `Showing ${visible.length} / ${data.locations.length} markers`)
+      + (state.done.size ? (state.lang === 'zh' ? ` · 已完成 ${state.done.size}` : ` · Done ${state.done.size}`) : '');
   }
 
   function createMarker(loc) {
@@ -309,6 +325,7 @@
       </div>
       ${desc ? `<div class="d-desc">${mdToHtml(desc)}</div>` : ''}
       ${media ? `<div class="d-media">${media}</div>` : ''}
+      <button class="d-done" id="btn-done">${state.lang === 'zh' ? '✓ 标记为已完成' : '✓ Mark as done'}</button>
     `;
     const ico = panel.querySelector('.d-ico');
     if (cat) applyIcon(ico, cat.icon, 36, catColor(cat));
@@ -318,6 +335,17 @@
       for (const [, rec] of state.markers) rec.el.classList.remove('active');
       state.activeId = null;
     });
+    // 标记已完成（隐藏该图标）
+    const doneBtn = panel.querySelector('#btn-done');
+    if (doneBtn) {
+      doneBtn.addEventListener('click', () => {
+        state.done.add(loc.id);
+        saveDone();
+        panel.classList.add('hidden');
+        state.activeId = null;
+        refreshMarkers();
+      });
+    }
     // 站内链接
     panel.querySelectorAll('a[data-internal]').forEach((a) => {
       a.addEventListener('click', (e) => {
@@ -350,6 +378,7 @@
     $('#search').placeholder = state.lang === 'zh' ? '搜索地点、物品、首领…' : 'Search locations, items, bosses…';
     $('#select-all').textContent = state.lang === 'zh' ? '全选' : 'All';
     $('#select-none').textContent = state.lang === 'zh' ? '清空' : 'None';
+    $('#reset-done').textContent = state.lang === 'zh' ? '重置已完成' : 'Reset done';
     renderFilters();
     refreshMarkers();
     if (state.activeId) {
@@ -363,6 +392,7 @@
     const res = await fetch('./data/map.json');
     if (!res.ok) throw new Error('加载数据失败: ' + res.status);
     state.data = await res.json();
+    loadDone();
     for (const cid of Object.keys(state.data.categories)) {
       const n = Number(cid);
       if (!DEFAULT_OFF.has(n)) state.selected.add(n);
@@ -395,6 +425,12 @@
     $('#select-none').addEventListener('click', () => {
       state.selected.clear();
       renderFilters();
+      refreshMarkers();
+    });
+    $('#reset-done').addEventListener('click', () => {
+      if (!state.done.size) return;
+      state.done.clear();
+      saveDone();
       refreshMarkers();
     });
     $('#toggle-titles').addEventListener('change', (e) => {
